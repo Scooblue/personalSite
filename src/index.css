@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography"; 
+
+@theme {
+  --color-void: #030014;
+  --color-starlight: #e2e8f0;
+  --color-neon-cyan: #00f0ff;
+  --color-neon-purple: #7000ff;
+  --color-neon-pink: #ff00aa;
+}
+
+@layer base {
+  :root, body {
+    background-color: #030014;
+    color: var(--color-starlight);
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .fluid-headline {
+    font-size: clamp(2.5rem, 8vw + 1rem, 8rem);
+    line-height: 0.9;
+  }
+
+  .glitch-underscore {
+    display: inline-block;
+    position: relative;
+    color: var(--color-neon-cyan);
+    animation: blink 1s step-end infinite;
+  }
+
+  .glitch-underscore::after {
+    content: '_';
+    position: absolute;
+    left: 0;
+    text-shadow: 2px 0 var(--color-neon-pink), -2px 0 var(--color-neon-purple);
+    animation: underscore-jitter 3s infinite;
+  }
+
+  /* Orbital Starfield Logic */
+  .stars-overlay {
+    position: fixed;
+    /* Scale it up so rotation doesn't show edges */
+    inset: -100%; 
+    pointer-events: none;
+    background-image: 
+      radial-gradient(1px 1px at 10% 10%, #ffffff 100%, transparent),
+      radial-gradient(1px 1px at 20% 50%, #ffffff 100%, transparent),
+      radial-gradient(2px 2px at 30% 90%, #ffffff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 50% 20%, #ffffff 100%, transparent);
+    background-size: 400px 400px;
+    background-repeat: repeat;
+    z-index: 0;
+    animation: orbit 180s linear infinite;
+    opacity: 0.5;
+  }
+
+  /* Pulsing Nebula Cloud */
+  .nebula-vibe {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    background: radial-gradient(circle at 50% 50%, rgba(112, 0, 255, 0.15), rgba(0, 240, 255, 0.05), transparent 70%);
+    pointer-events: none;
+    animation: nebula-pulse 12s ease-in-out infinite;
+  }
+
+  /* Typography Enhancements */
+  .prose strong {
+    color: var(--color-neon-cyan);
+    text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+  }
+
+  /* Glassmorphism utility */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(15px) saturate(180%);
+    -webkit-backdrop-filter: blur(15px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 
+      0 4px 30px rgba(0, 0, 0, 0.5),
+      inset 0 0 15px rgba(0, 240, 255, 0.05);
+    transition: transform 0.3s ease, border 0.3s ease;
+  }
+
+  .glass-card:hover {
+    border: 1px solid rgba(0, 240, 255, 0.4);
+    transform: translateY(-5px);
+  }
+
+  .glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid var(--color-neon-cyan);
+  border-left: 2px solid var(--color-neon-cyan);
+  opacity: 0.5;
+}
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes underscore-jitter {
+  0%, 100% { transform: translateX(0); opacity: 1; }
+  92% { transform: translateX(2px); opacity: 0.8; }
+  94% { transform: translateX(-2px); color: var(--color-neon-pink); }
+  96% { transform: translateX(4px); opacity: 0.5; }
+  98% { transform: translateX(0); color: var(--color-neon-cyan); }
+}
+
+/* Animations defined in base CSS to prevent Tailwind v4 Compiler Bricking */
+@keyframes orbit {
+  from { transform: rotate(0deg) scale(1.5); }
+  to { transform: rotate(360deg) scale(1.5); }
+}
+
+@keyframes nebula-pulse {
+  0%, 100% { transform: scale(1); opacity: 0.4; }
+  50% { transform: scale(1.15); opacity: 0.7; }
+}
+
+/*Glitch Jitter effect on certain headers*/
+
+@keyframes glitch {
+  0% { transform: translate(0); }
+  20% { transform: translate(-3px, 2px); text-shadow: 12px 0 #ff00aa, -12px 0 #00f0ff; }
+  40% { transform: translate(-3px, -2px); text-shadow: -12px 0 #ff00aa, 24px 0 #00f0ff; }
+  60% { transform: translate(3px, 2px); text-shadow: 24px 0 #00f0ff, -12px 0 #7000ff; }
+  100% { transform: translate(0); }
+}
+
+.glitch-hover:hover {
+  animation: glitch 0.3s cubic-bezier(.25, .46, .45, .94) both;
+}
+
+
+
+
+/* Scanline Effect */
+.scanline {
+  width: 100%;
+  height: 2px;
+  background: rgba(0, 140, 255, 0.1);
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  animation: scanline 8s linear infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100vh); }
+  100% { transform: translateY(100vh); }
+}
+
+/* Materialize Glitch (for titles) */
+.glitch-appear {
+  animation: glitch-reveal 0.5s cubic-bezier(.46,.03,.52,.96) forwards;
+}
+
+@keyframes glitch-reveal {
+  0% { opacity: 0; transform: skew(10deg); filter: hue-rotate(90deg); }
+  20% { opacity: 0.5; transform: skew(-10deg); }
+  40% { opacity: 0.8; transform: skew(5deg); }
+  100% { opacity: 1; transform: skew(0deg); filter: hue-rotate(0deg); }
+}
+
